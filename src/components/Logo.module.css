@@ -1,0 +1,24 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mark {
+  width: 26px;
+  height: 26px;
+  transition: rotate 0.8s var(--ease-out);
+}
+
+.logo:hover .mark {
+  rotate: 72deg;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  translate: 0 -1px;
+}

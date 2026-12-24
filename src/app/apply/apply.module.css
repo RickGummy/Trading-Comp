@@ -1,0 +1,344 @@
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 120px 0 200px;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 40% at 50% 30%, #fffdf8 0%, transparent 70%),
+    var(--paper);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.meadow {
+  height: 60%;
+  inset: auto 0 0 0;
+}
+
+/* ---------- Card ---------- */
+.card {
+  width: min(560px, 100%);
+  min-height: 200px;
+  padding: 48px;
+  border: 1px solid var(--beige-line);
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--paper) 88%, white);
+  box-shadow: var(--shadow-paper);
+  animation: rise 0.8s var(--ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+.signin {
+  text-align: center;
+}
+
+.title {
+  margin-top: 14px;
+  font-size: clamp(40px, 6vw, 58px);
+  line-height: 1;
+}
+
+.title em {
+  color: var(--moss);
+}
+
+.lede {
+  margin: 18px auto 0;
+  max-width: 40ch;
+  color: var(--ink-soft);
+}
+
+.fine {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+/* ---------- Google button ---------- */
+.google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 32px;
+  padding: 14px 20px;
+  border: 1px solid var(--beige-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.3s, translate 0.3s var(--ease-out);
+}
+
+.google:hover {
+  border-color: var(--ink-faint);
+  box-shadow: 0 10px 22px -16px rgba(42, 40, 35, 0.5);
+  translate: 0 -1px;
+}
+
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--blush);
+  border: 1.3px solid var(--ink);
+  font-size: 28px;
+  color: var(--paper);
+}
+
+.devReset {
+  margin-top: 28px;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--ink-faint);
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+
+/* ---------- Form ---------- */
+.formCard {
+  width: min(760px, 100%);
+}
+
+.formHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--beige-line);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--beige-line);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.who small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--moss);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.form fieldset {
+  border: 0;
+  padding: 32px 0 8px;
+  display: grid;
+  gap: 18px;
+}
+
+.form legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.form legend span {
+  margin-right: 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+  vertical-align: middle;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field small {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--beige-line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: 15px;
+  font-weight: 400;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-faint);
+  opacity: 0.8;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--moss);
+  background: #fff;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--moss) 14%, transparent);
+}
+
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--beige-line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: 15px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.choice span::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.3px solid var(--ink-soft);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.choice input:checked + span {
+  border-color: var(--moss);
+  background: #fff;
+}
+
+.choice input:checked + span::before {
+  background: var(--moss);
+  border-color: var(--moss);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
+.submitRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--beige-line);
+}
+
+.submitRow .fine {
+  margin: 0;
+}
+
+.submit {
+  padding: 13px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s, translate 0.3s var(--ease-out);
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--moss-deep);
+  translate: 0 -2px;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 32px 22px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
