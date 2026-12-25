@@ -69,7 +69,7 @@
   z-index: 1;
   display: grid;
   align-content: center;
-  min-height: 100svh;
+  min-height: 145svh; /* taller than the screen, so each one takes a while to scroll */
   border-radius: var(--radius-lg);
   background: var(--bg);
   box-shadow: 0 -24px 60px -24px rgba(38, 14, 48, 0.45);

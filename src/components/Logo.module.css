@@ -19,30 +19,63 @@
   translate: 23px -40px;
 }
 
-.word {
-  font-family: var(--font-display);
-  font-size: 24px;
+/* ---------- LED ticker ---------- */
+.ticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding-inline: 11px;
+  border-radius: 7px;
+  background: #1b0823;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.6);
+  color: var(--peach);
+  font-family: var(--font-vt323), ui-monospace, monospace;
+  font-size: 23px;
   line-height: 1;
-}
-
-.full {
-  font-family: var(--font-display);
-  font-size: 17px;
-  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 0 7px rgba(255, 159, 107, 0.55);
   white-space: nowrap;
 }
 
-.short {
-  display: none;
+/* Up on the day. */
+.up {
+  border: 5px solid transparent;
+  border-top: 0;
+  border-bottom: 9px solid #5fd49a;
+  filter: drop-shadow(0 0 4px rgba(95, 212, 154, 0.6));
+}
+
+.tape {
+  width: 200px; /* fits the whole name, for when it isn't moving */
+  overflow: hidden;
+  color: #ff9f6b;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 10px calc(100% - 10px), transparent);
+  mask: linear-gradient(90deg, transparent, #000 10px calc(100% - 10px), transparent);
+}
+
+.tape > span {
+  display: inline-flex;
+  animation: tape 11s linear infinite;
+}
+
+.tape > span > span {
+  padding-inline: 12px 40px;
+}
+
+.logo:hover .tape > span {
+  animation-play-state: paused;
+}
+
+@keyframes tape {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Not enough room beside the menu links. */
-@media (max-width: 900px) {
-  .full {
+@media (max-width: 1200px) {
+  .tape {
     display: none;
-  }
-
-  .short {
-    display: inline;
   }
 }

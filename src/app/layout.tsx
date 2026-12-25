@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight, Protest_Revolution, Yeseva_One } from "next/font/google";
+import { Inter_Tight, Protest_Revolution, VT323, Yeseva_One } from "next/font/google";
 import { FallingNumbers } from "@/components/backdrop/FallingNumbers";
 import { Landscape } from "@/components/backdrop/Landscape";
 import { site } from "@/content/site";
@@ -14,6 +14,13 @@ const yeseva = Yeseva_One({
 // Homepage title only.
 const protest = Protest_Revolution({
   variable: "--font-protest",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// LED ticker beside the logo.
+const vt323 = VT323({
+  variable: "--font-vt323",
   subsets: ["latin"],
   weight: "400",
 });
@@ -45,7 +52,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${yeseva.variable} ${protest.variable} ${interTight.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${yeseva.variable} ${protest.variable} ${vt323.variable} ${interTight.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <Landscape />

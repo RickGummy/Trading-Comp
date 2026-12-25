@@ -41,7 +41,7 @@
 
 .candle {
   transform-box: fill-box;
-  transform-origin: 50% 100%;
+  transform-origin: 50% 50%;
   animation: tick 7s ease-in-out infinite;
 }
 
@@ -55,10 +55,10 @@
     transform: scaleY(1);
   }
   30% {
-    transform: scaleY(0.72);
+    transform: scaleY(0.82);
   }
   65% {
-    transform: scaleY(1.2);
+    transform: scaleY(1.15);
   }
 }
 
@@ -71,7 +71,7 @@
 
 .grow {
   transform-box: fill-box;
-  transform-origin: 50% 100%;
+  transform-origin: 50% 50%;
 }
 
 :global(html[data-intro="play"]) .price {

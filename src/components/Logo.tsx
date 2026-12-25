@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import styles from "./Logo.module.css";
 
-/** `fullName` spells out the club name where there is room for it. */
+/** `fullName` scrolls the club name past, like a stock ticker, where there is room. */
 export function Logo({ fullName = false }: { fullName?: boolean }) {
   return (
     <Link href="/" className={styles.logo} aria-label={`${site.club} home`}>
@@ -13,8 +13,19 @@ export function Logo({ fullName = false }: { fullName?: boolean }) {
         />
         <path className={styles.bar} fill="#ff9800" d="M294 104 323 154 205 360H147Z" />
       </svg>
-      {fullName && <span className={styles.full}>{site.club}</span>}
-      <span className={`${styles.word} ${fullName ? styles.short : ""}`}>{site.short}</span>
+      <span className={styles.ticker}>
+        {site.short}
+        <span className={styles.up} />
+        {fullName && (
+          <span className={styles.tape}>
+            {/* Two copies, so the loop has no gap. */}
+            <span>
+              <span>{site.club}</span>
+              <span>{site.club}</span>
+            </span>
+          </span>
+        )}
+      </span>
     </Link>
   );
 }

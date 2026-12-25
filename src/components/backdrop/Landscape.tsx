@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import styles from "./Landscape.module.css";
 
-// A mountain range drawn like price charts, with candlesticks for trees.
+// A mountain range drawn like price charts, one ridge a line chart and the next a candlestick chart.
 const W = 1600;
 const H = 900;
 const SPARE = 300; // extra depth below the view, revealed as layers rise on scroll
@@ -79,14 +79,14 @@ const middle = ridge(
 );
 const near = ridge(
   [
-    [0, 700],
-    [150, 745],
-    [390, 650],
-    [610, 770],
-    [840, 715],
-    [1100, 780],
-    [1370, 690],
-    [1600, 750],
+    [0, 732],
+    [150, 777],
+    [390, 737],
+    [610, 802],
+    [840, 747],
+    [1100, 798],
+    [1370, 722],
+    [1600, 782],
   ],
   31,
   60,
@@ -105,19 +105,27 @@ const front = ridge(
   26,
 );
 
+// A candlestick chart along the near ridge: each candle opens where the last one closed.
 const candles = (() => {
-  const r = rng(77);
-  return Array.from({ length: 62 }, (_, i) => {
-    const x = 12 + i * 26 + (r() - 0.5) * 8;
-    const body = 14 + r() * 44;
-    return {
+  const r = rng(8);
+  const step = 20;
+  let open = heightAt(near, 1);
+  return Array.from({ length: W / step }, (_, i) => {
+    const x = (i + 0.5) * step;
+    const close = heightAt(near, x + step / 2 - 1) + (r() - 0.5) * 34;
+    const top = Math.min(open, close);
+    const bottom = Math.max(open, close, top + 3);
+    const candle = {
       x,
-      base: heightAt(front, x) + 6,
-      body,
-      wick: 8 + r() * 20,
-      up: r() > 0.42,
+      top,
+      bottom,
+      high: top - 3 - r() * r() * 26,
+      low: bottom + 3 + r() * r() * 26,
+      up: close < open, // y grows downward
       delay: -r() * 7,
     };
+    open = close;
+    return candle;
   });
 })();
 
@@ -179,31 +187,26 @@ export function Landscape() {
       <Layer depth={0.083} className={styles.near}>
         <Fade id="near" from="#4a1a45" to="#7d2a57" />
         <path d={area(near)} fill="url(#near)" />
-      </Layer>
-      <Layer depth={0.128} className={styles.front}>
         {candles.map((c, i) => (
           <g key={c.x} className={styles.grow} style={{ ["--i" as string]: i }}>
             <g
               className={styles.candle}
               style={{ animationDelay: `${c.delay.toFixed(2)}s` }}
-              fill={c.up ? "#ffb48a" : "#d9485a"}
+              fill={c.up ? "#ffb48a" : "#e2566a"}
             >
+              <rect x={c.x - 1.2} y={c.high.toFixed(1)} width="2.4" height={(c.low - c.high).toFixed(1)} />
               <rect
-                x={(c.x - 1).toFixed(1)}
-                y={(c.base - c.body - c.wick).toFixed(1)}
-                width="2"
-                height={(c.body + c.wick).toFixed(1)}
-              />
-              <rect
-                x={(c.x - 5.5).toFixed(1)}
-                y={(c.base - c.body - 6).toFixed(1)}
-                width="11"
-                height={c.body.toFixed(1)}
+                x={c.x - 6.5}
+                y={c.top.toFixed(1)}
+                width="13"
+                height={(c.bottom - c.top).toFixed(1)}
                 rx="1.5"
               />
             </g>
           </g>
         ))}
+      </Layer>
+      <Layer depth={0.128} className={styles.front}>
         <path d={area(front)} fill="#260e30" />
       </Layer>
     </div>
