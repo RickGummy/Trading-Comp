@@ -15,7 +15,7 @@
   --heat: 0%;
   position: relative;
   display: inline-block;
-  transform-origin: 50% 80%;
+  white-space: pre; /* keeps the space between words */
   color: color-mix(in srgb, var(--peach) var(--heat), var(--ink));
 }
 

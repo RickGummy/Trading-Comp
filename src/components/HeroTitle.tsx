@@ -7,15 +7,14 @@ const TICKS = "0123456789$%+−Δσπ";
 const SCRAMBLE_MS = 420;
 const INTRO_MS = 4600; // a little longer than the last intro animation
 
-// How letters react to the cursor. Distances are in multiples of the font size.
+// How letters glow near the cursor. REACH is in multiples of the font size.
 const REACH = 1.1;
-const LIFT = 0.17;
 const STIFFNESS = 170;
 const DAMPING = 13;
 
 /** Flickers one letter through ticker symbols, then settles on the real one. */
 function scramble(letter: HTMLElement) {
-  if (letter.dataset.tick) return;
+  if (letter.dataset.tick || letter.dataset.letter === " ") return;
   const end = performance.now() + SCRAMBLE_MS;
   const next = () => {
     if (performance.now() >= end) {
@@ -28,7 +27,7 @@ function scramble(letter: HTMLElement) {
   next();
 }
 
-/** Headline whose letters rise toward the cursor and scramble when clicked. */
+/** Headline whose letters glow near the cursor and scramble when clicked. */
 export function HeroTitle({ lines, className }: { lines: string[]; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -68,7 +67,6 @@ export function HeroTitle({ lines, className }: { lines: string[]; className?: s
     let frame = 0;
     let last = 0;
 
-    /** Letter centers at rest, ignoring the transforms applied below. */
     const distanceTo = (el: HTMLElement, point: { x: number; y: number }, box: DOMRect) =>
       Math.hypot(
         point.x - (box.left + el.offsetLeft + el.offsetWidth / 2),
@@ -88,7 +86,6 @@ export function HeroTitle({ lines, className }: { lines: string[]; className?: s
         l.heat += l.speed * dt;
         if (Math.abs(l.speed) > 0.002 || Math.abs(targets[i] - l.heat) > 0.002) moving = true;
         else l.heat = targets[i];
-        l.el.style.transform = `translateY(${(-l.heat * LIFT).toFixed(4)}em) scale(${(1 + l.heat * 0.1).toFixed(4)})`;
         l.el.style.setProperty("--heat", `${Math.round(Math.min(1, Math.max(0, l.heat)) * 100)}%`);
       });
       frame = moving ? requestAnimationFrame(tick) : 0;

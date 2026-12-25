@@ -18,8 +18,8 @@
   --font-display: var(--font-yeseva), Georgia, serif;
   --font-body: var(--font-inter-tight), system-ui, sans-serif;
 
-  --radius-lg: 28px;
-  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
   --radius-sm: 10px;
 
   --shadow: 0 18px 40px -18px rgba(44, 18, 48, 0.45);
@@ -38,7 +38,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -78,10 +77,10 @@ select {
 }
 
 /* ---------- Shared bits ---------- */
-/* Layers: landscape (-1), section backgrounds (0), falling numbers (1), content (2). */
+/* Layers: landscape (-1), hero (0), panels (1), falling numbers (2), other content (3), nav (50). */
 .wrap {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: min(var(--page-max), 100% - 48px);
   margin-inline: auto;
 }
@@ -130,6 +129,5 @@ html[data-intro="play"] [data-intro-fade] {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }

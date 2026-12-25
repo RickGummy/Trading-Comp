@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight, Yeseva_One } from "next/font/google";
+import { Inter_Tight, Protest_Revolution, Yeseva_One } from "next/font/google";
 import { FallingNumbers } from "@/components/backdrop/FallingNumbers";
 import { Landscape } from "@/components/backdrop/Landscape";
 import { site } from "@/content/site";
@@ -7,6 +7,13 @@ import "./globals.css";
 
 const yeseva = Yeseva_One({
   variable: "--font-yeseva",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// Homepage title only.
+const protest = Protest_Revolution({
+  variable: "--font-protest",
   subsets: ["latin"],
   weight: "400",
 });
@@ -38,7 +45,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${yeseva.variable} ${interTight.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${yeseva.variable} ${protest.variable} ${interTight.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <Landscape />

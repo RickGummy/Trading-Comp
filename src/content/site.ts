@@ -14,10 +14,11 @@ export const site = {
   edition: "4th annual",
 
   nav: [
-    { label: "About", href: "/#about" },
-    { label: "Games", href: "/#games" },
-    { label: "Timeline", href: "/#timeline" },
-    { label: "FAQ", href: "/#faq" },
+    { label: "About", id: "about" },
+    { label: "Games", id: "games" },
+    { label: "Timeline", id: "timeline" },
+    { label: "Sponsors", id: "sponsors" },
+    { label: "FAQ", id: "faq" },
   ],
 
   about: {

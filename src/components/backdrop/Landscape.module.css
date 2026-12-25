@@ -3,13 +3,22 @@
   inset: 0 0 auto 0;
   z-index: -1;
   height: 100lvh;
+  overflow: hidden;
   pointer-events: none;
+  background: linear-gradient(#2b1038, #67204f 28%, #b23c5c 50%, #ec7555 66%, #ffc193 80%);
 }
 
-.scene svg {
-  display: block;
+.layer,
+.dark {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.layer {
+  overflow: visible; /* the extra depth below shows as a layer rises */
+  will-change: translate;
 }
 
 .price {
@@ -36,6 +45,10 @@
   animation: tick 7s ease-in-out infinite;
 }
 
+.scene[data-scrolling] .candle {
+  animation-play-state: paused;
+}
+
 @keyframes tick {
   0%,
   100% {
@@ -52,6 +65,7 @@
 /* ---------- Opening animation ----------
    A price line crosses the dark, then the sun rises and it becomes a ridge. */
 .dark {
+  background: #1b0823;
   opacity: 0;
 }
 
@@ -70,17 +84,17 @@
 
 :global(html[data-intro="play"]) .sun {
   animation: rise 2.4s 1.4s var(--ease-out) both;
-  --from: 240px;
+  --from: 27vh;
 }
 
 :global(html[data-intro="play"]) .near {
   animation: rise 1.3s 1.3s var(--ease-out) both;
-  --from: 300px;
+  --from: 34vh;
 }
 
 :global(html[data-intro="play"]) .front {
   animation: rise 1.2s 1.5s var(--ease-out) both;
-  --from: 160px;
+  --from: 18vh;
 }
 
 :global(html[data-intro="play"]) .grow {

@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { site } from "@/content/site";
 import styles from "./Logo.module.css";
 
-export function Logo() {
+/** `fullName` spells out the club name where there is room for it. */
+export function Logo({ fullName = false }: { fullName?: boolean }) {
   return (
-    <Link href="/" className={styles.logo} aria-label="TAM home">
+    <Link href="/" className={styles.logo} aria-label={`${site.club} home`}>
       <svg className={styles.mark} viewBox="21 104 470 304" aria-hidden>
         <path
           fill="var(--logo-ink)"
@@ -11,7 +13,8 @@ export function Logo() {
         />
         <path className={styles.bar} fill="#ff9800" d="M294 104 323 154 205 360H147Z" />
       </svg>
-      <span className={styles.word}>TAM</span>
+      {fullName && <span className={styles.full}>{site.club}</span>}
+      <span className={`${styles.word} ${fullName ? styles.short : ""}`}>{site.short}</span>
     </Link>
   );
 }

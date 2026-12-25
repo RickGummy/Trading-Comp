@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { panelAt } from "@/lib/panels";
 import styles from "./FallingNumbers.module.css";
 
 // Things a trader might scribble in a margin.
@@ -39,7 +40,7 @@ type Glyph = {
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 
-/** Full-page canvas of slowly falling math that bounces off the cursor. Elements marked data-light get darker glyphs. */
+/** Full-page canvas of slowly falling math that bounces off the cursor. Glyphs recolor over data-panel elements. */
 export function FallingNumbers() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -93,15 +94,15 @@ export function FallingNumbers() {
       ctx.clearRect(0, 0, width, height);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      // Pale over the sunset, faint red over the light sections.
-      const light = Array.from(document.querySelectorAll("[data-light]"), (el) => el.getBoundingClientRect());
+      // Pale over the sunset, much fainter over panels, and red over light ones.
+      const scrollY = window.scrollY;
       for (const g of glyphs) {
-        const overLight = light.some((r) => g.y > r.top && g.y < r.bottom && g.x > r.left && g.x < r.right);
+        const panel = panelAt(g.y, scrollY);
         ctx.save();
         ctx.translate(g.x, g.y);
         ctx.rotate(g.angle);
-        ctx.globalAlpha = overLight ? g.alpha * 0.32 : g.alpha;
-        ctx.fillStyle = overLight ? onLight : onNight;
+        ctx.globalAlpha = panel ? g.alpha * 0.32 : g.alpha;
+        ctx.fillStyle = panel?.light ? onLight : onNight;
         ctx.font = fontFor(g.size);
         ctx.fillText(g.text, 0, 0);
         ctx.restore();

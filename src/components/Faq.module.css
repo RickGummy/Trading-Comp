@@ -6,8 +6,11 @@
   border-bottom: 1px solid var(--line);
 }
 
-.item summary {
-  list-style: none;
+.item button {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -20,11 +23,7 @@
   transition: color 0.2s;
 }
 
-.item summary::-webkit-details-marker {
-  display: none;
-}
-
-.item summary:hover {
+.item button:hover {
   color: var(--accent-dark);
 }
 
@@ -42,15 +41,37 @@
   inset: 50% 0 auto 0;
   height: 1.3px;
   background: currentColor;
-  transition: rotate 0.35s var(--ease-out);
+  transition: rotate 0.45s var(--ease-out);
 }
 
 .icon::after {
   rotate: 90deg;
 }
 
-.item[open] .icon::after {
+.item[data-open] .icon::after {
   rotate: 0deg;
+}
+
+/* Opens by growing the row from nothing to the answer's natural height. */
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s var(--ease-out),
+    opacity 0.3s ease,
+    visibility 0.45s;
+}
+
+.item[data-open] .answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.answer > div {
+  overflow: hidden;
 }
 
 .item p {

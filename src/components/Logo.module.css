@@ -24,3 +24,25 @@
   font-size: 24px;
   line-height: 1;
 }
+
+.full {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.short {
+  display: none;
+}
+
+/* Not enough room beside the menu links. */
+@media (max-width: 900px) {
+  .full {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}

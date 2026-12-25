@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local application database
 /data/
+
+# personal-use fonts for local previews only; never commit or deploy
+/public/fonts-local/
