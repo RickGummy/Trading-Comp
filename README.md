@@ -19,6 +19,14 @@ Open http://localhost:3000. No other setup is needed: use **Test sign-in** on
 - **Use real Google sign-in:** copy `.env.example` to `.env.local`, fill it in and
   restart the server.
 
+## Where things go
+
+- `src/app/<page>/`: each page and everything only it uses. `(home)` is the homepage;
+  the parentheses keep the folder name out of the URL.
+- `src/components/`: anything used by more than one page, such as the top bar.
+- `src/content/site.ts`: the site's text, dates and sponsors.
+- `src/lib/`: the database and other helpers.
+
 ## Making changes
 
 `main` should always work. Start a short-lived branch named after the change

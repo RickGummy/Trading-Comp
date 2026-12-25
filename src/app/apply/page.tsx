@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { auth, devSignInEnabled, googleConfigured } from "@/auth";
 import { hasApplied } from "@/lib/db";
 import { site } from "@/content/site";
-import { Nav } from "@/components/Nav";
+import { Nav } from "@/components/nav/Nav";
 import { ApplicationForm } from "./ApplicationForm";
 import { signInForDev, signInWithGoogle, signOutAction } from "./actions";
 import styles from "./apply.module.css";

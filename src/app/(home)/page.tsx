@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
-import { Faq } from "@/components/Faq";
-import { HeroTitle } from "@/components/HeroTitle";
-import { LayeredScroll } from "@/components/LayeredScroll";
-import { Reveal } from "@/components/Reveal";
+import { Nav } from "@/components/nav/Nav";
+import { Footer } from "@/components/nav/Footer";
+import { Faq } from "./Faq";
+import { HeroTitle } from "./HeroTitle";
+import { LayeredScroll } from "./LayeredScroll";
+import { Reveal } from "./Reveal";
 import styles from "./page.module.css";
 
 // Heights (in %) of the timeline's climb, one per date.
