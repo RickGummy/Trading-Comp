@@ -37,6 +37,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref as never}
+      data-shown={shown || undefined}
       className={`${styles.reveal} ${shown ? styles.shown : ""} ${className ?? ""}`}
       style={{ transitionDelay: `${delay}ms` }}
     >

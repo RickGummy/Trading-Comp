@@ -9,10 +9,10 @@
 .scrolled {
   padding-top: 12px;
   padding-bottom: 12px;
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(12px) saturate(1.1);
   -webkit-backdrop-filter: blur(12px) saturate(1.1);
-  box-shadow: 0 1px 0 var(--beige-line);
+  box-shadow: 0 1px 0 var(--line);
 }
 
 .inner {
@@ -25,24 +25,19 @@
   display: flex;
   gap: 4px;
   padding: 5px;
-  border: 1px solid var(--beige-line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--paper) 78%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .links a {
   padding: 6px 14px;
   border-radius: 999px;
-  font-size: 14px;
-  color: var(--ink-soft);
+  font-size: 15px;
+  color: var(--ink);
   transition: background 0.25s, color 0.25s;
 }
 
 .links a:hover {
-  background: var(--beige);
-  color: var(--ink);
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .cta {
@@ -50,15 +45,15 @@
   justify-self: end;
   padding: 9px 20px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--bg);
   font-size: 14px;
   font-weight: 500;
   transition: background 0.25s, translate 0.25s var(--ease-out);
 }
 
 .cta:hover {
-  background: var(--moss-deep);
+  background: var(--accent-dark);
   translate: 0 -1px;
 }
 

@@ -1,9 +1,9 @@
 .list {
-  border-top: 1px solid var(--beige-line);
+  border-top: 1px solid var(--line);
 }
 
 .item {
-  border-bottom: 1px solid var(--beige-line);
+  border-bottom: 1px solid var(--line);
 }
 
 .item summary {
@@ -15,7 +15,7 @@
   gap: 24px;
   padding: 22px 4px;
   font-family: var(--font-display);
-  font-size: clamp(22px, 2.4vw, 28px);
+  font-size: clamp(20px, 2vw, 24px);
   line-height: 1.2;
   transition: color 0.2s;
 }
@@ -25,7 +25,7 @@
 }
 
 .item summary:hover {
-  color: var(--moss-deep);
+  color: var(--accent-dark);
 }
 
 .icon {

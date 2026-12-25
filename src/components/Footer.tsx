@@ -4,11 +4,13 @@ import styles from "./Footer.module.css";
 
 export function Footer() {
   return (
-    <footer className={styles.foot}>
+    <footer className={`night ${styles.foot}`}>
       <div className={`wrap ${styles.inner}`}>
         <Logo />
         <p>
-          {site.club} · {site.location}
+          {site.club}, {site.location}
+          <br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
         <p className={styles.small}>© {site.season.slice(-4)} {site.short}</p>
       </div>

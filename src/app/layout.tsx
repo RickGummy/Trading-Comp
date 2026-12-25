@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import { Inter_Tight, Yeseva_One } from "next/font/google";
+import { FallingNumbers } from "@/components/backdrop/FallingNumbers";
+import { Landscape } from "@/components/backdrop/Landscape";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const yeseva = Yeseva_One({
+  variable: "--font-yeseva",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
 });
 
 const interTight = Inter_Tight({
@@ -24,8 +25,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${instrument.variable} ${interTight.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${yeseva.variable} ${interTight.variable}`}>
+      <body>
+        <Landscape />
+        <FallingNumbers />
+        {children}
+      </body>
     </html>
   );
 }

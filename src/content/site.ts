@@ -10,42 +10,63 @@ export const site = {
   tagline: "Markets, games, and a little bit of nerve.",
   applyDeadline: "February 27, 2027",
 
+  email: "tradersatmichigan@umich.edu",
+  edition: "4th annual",
+
   nav: [
     { label: "About", href: "/#about" },
-    { label: "Format", href: "/#format" },
+    { label: "Games", href: "/#games" },
     { label: "Timeline", href: "/#timeline" },
     { label: "FAQ", href: "/#faq" },
   ],
 
   about: {
-    title: "About the competition",
     body: [
-      "The TAM Trading Competition is a two-day event run by Traders at Michigan. Teams of students trade against each other — and against us — in a series of games built around market making, estimation, and fast decisions under uncertainty.",
-      "No finance background needed. If you like puzzles, probability, or just thinking quickly, you will do well here.",
+      "Quant trading keeps its secrets, so plenty of students never find out whether it's for them. Traders at Michigan started in an East Quad basement in 2023 to change that.",
+      "The competition is the biggest thing we do. Students from around the country come to Ann Arbor for two days of trading games we design and build ourselves. You don't need a finance background. If you like puzzles, probability or thinking quickly, you'll fit in.",
     ],
-    stats: [
-      { value: "120", label: "traders" },
-      { value: "2", label: "days" },
-      { value: "4", label: "games" },
+    // Prize money is the 2026 figure. Update once 2027 is confirmed.
+    facts: [
+      { value: "2 days", label: "of games in Ann Arbor" },
+      { value: "$5,000", label: "in prizes last year" },
+      { value: "100%", label: "of games built in-house" },
     ],
   },
 
   format: [
     {
-      n: "01",
-      title: "Sponsor events",
-      body: "Talks, case problems, and mini-games run by the firms backing the competition. Meet the people who trade for a living.",
+      title: "Trade",
+      body: "Play our proprietary games across both days, all for points.",
     },
     {
-      n: "02",
-      title: "TAM's trading games",
-      body: "Our own proprietary games — market making, estimation, and a live order book — played across both days for points.",
+      title: "Meet",
+      body: "Talk to people from the firms that sponsor us, at events and mini-games through the weekend.",
     },
     {
-      n: "03",
-      title: "Awards",
-      body: "Final standings, prizes for the top teams, and a few awards for the best single trades of the weekend.",
+      title: "Win",
+      body: "Prizes go to the top traders, with a few awards for the best single trades of the weekend.",
     },
+  ],
+
+  // Listed on tradersatmichigan.com, one array per row. Confirm before launch.
+  // Logos are die-cut sticker images; width and height are their size on the page.
+  sponsors: [
+    [
+      { name: "Citadel", url: "https://www.citadel.com", logo: "/sponsors/citadel.webp", width: 270, height: 53 },
+      { name: "Jane Street", url: "https://www.janestreet.com", logo: "/sponsors/jane-street.webp", width: 257, height: 85 },
+      { name: "Optiver", url: "https://www.optiver.com", logo: "/sponsors/optiver.webp", width: 247, height: 73 },
+    ],
+    [
+      { name: "Five Rings", url: "https://fiverings.com", logo: "/sponsors/five-rings.webp", width: 172, height: 109 },
+      { name: "Susquehanna", url: "https://sig.com", logo: "/sponsors/susquehanna.webp", width: 237, height: 41 },
+      { name: "Old Mission", url: "https://www.oldmissioncapital.com", logo: "/sponsors/old-mission.webp", width: 173, height: 70 },
+      { name: "All Options", url: "https://www.alloptions-international.com", logo: "/sponsors/all-options.webp", width: 192, height: 58 },
+      { name: "DRW", url: "https://www.drw.com", logo: "/sponsors/drw.webp", width: 127, height: 58 },
+    ],
+    [
+      { name: "Hudson River Trading", url: "https://www.hudsonrivertrading.com", logo: "/sponsors/hrt.webp", width: 133, height: 87 },
+      { name: "D. E. Shaw", url: "https://www.deshaw.com", logo: "/sponsors/de-shaw.webp", width: 192, height: 59 },
+    ],
   ],
 
   // Placeholder dates — confirm later.
@@ -58,7 +79,6 @@ export const site = {
   ],
 
   problem: {
-    label: "Warm-up",
     text: "Roll a fair die and get paid its face value in dollars. You may reroll once, but must keep the second roll. What's a fair price?",
     answer: "$4.25",
   },
@@ -73,8 +93,12 @@ export const site = {
       a: "No. The competition is free, and food is provided both days.",
     },
     {
+      q: "Is travel covered?",
+      a: "Last year we reimbursed some travel and lodging. We'll share the 2027 details with accepted applicants.",
+    },
+    {
       q: "Do I need a team?",
-      a: "No. You can apply solo or with up to three teammates. Solo applicants are matched into teams before the event.",
+      a: "No. Everyone applies and competes as an individual.",
     },
     {
       q: "How should I prepare?",

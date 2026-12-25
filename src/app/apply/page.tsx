@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { auth, googleConfigured } from "@/auth";
+import { auth, devSignInEnabled, googleConfigured } from "@/auth";
 import { hasApplied } from "@/lib/db";
 import { site } from "@/content/site";
 import { Nav } from "@/components/Nav";
-import { MathField } from "@/components/backdrop/MathField";
 import { ApplicationForm } from "./ApplicationForm";
-import { signInWithGoogle, signOutAction } from "./actions";
+import { signInForDev, signInWithGoogle, signOutAction } from "./actions";
 import styles from "./apply.module.css";
 
 export const metadata: Metadata = {
@@ -19,7 +18,6 @@ export default function ApplyPage() {
     <>
       <Nav minimal />
       <main className={styles.page}>
-        <MathField count={40} seed={23} />
         <div className={`wrap ${styles.inner}`}>
           <Suspense fallback={<section className={styles.card} aria-busy />}>
             <ApplyGate />
@@ -33,7 +31,7 @@ export default function ApplyPage() {
 /** Per-request: picks the card based on who's signed in and whether they applied. */
 async function ApplyGate() {
   await connection();
-  const session = googleConfigured ? await auth() : null;
+  const session = googleConfigured || devSignInEnabled ? await auth() : null;
   const user = session?.user;
   if (!user) return <SignInCard configured={googleConfigured} />;
 
@@ -74,6 +72,19 @@ function SignInCard({ configured }: { configured: boolean }) {
           <code>AUTH_GOOGLE_ID</code> and <code>AUTH_GOOGLE_SECRET</code> to{" "}
           <code>.env.local</code> and restart the server.
         </p>
+      )}
+      {devSignInEnabled && (
+        <form action={signInForDev} className={styles.dev}>
+          <label className={styles.field}>
+            <span>
+              Test sign-in <small>Local development only. Any email works.</small>
+            </span>
+            <input type="email" name="email" required defaultValue="test@umich.edu" />
+          </label>
+          <button type="submit" className={styles.submit}>
+            Continue as test user
+          </button>
+        </form>
       )}
     </section>
   );

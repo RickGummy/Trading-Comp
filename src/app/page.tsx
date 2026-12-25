@@ -1,169 +1,167 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Faq } from "@/components/Faq";
 import { Reveal } from "@/components/Reveal";
-import { MathField } from "@/components/backdrop/MathField";
 import styles from "./page.module.css";
+
+// Heights (in %) of the timeline's climb, one per date.
+const CLIMB = [82, 64, 66, 36, 14];
 
 export default function Home() {
   return (
     <>
       <Nav />
 
-      {/* ---------- Hero ---------- */}
-      <section className={styles.hero}>
-        <div className={`wrap ${styles.heroInner}`}>
-          <p className={`eyebrow ${styles.heroEyebrow}`}>
-            {site.club} presents
-          </p>
-          <h1 className={`display ${styles.heroTitle}`}>
-            <span>The</span> <em>Trading</em>
-            <br />
-            Competition
-          </h1>
-          <div className={styles.heroMeta}>
-            <span>{site.tagline}</span>
-            <span>
-              {site.date} · {site.location}
-            </span>
-          </div>
-          <div className={styles.heroActions}>
-            <Link href="/apply" className={styles.btnPrimary}>
+      <main>
+        <section className={`night ${styles.hero}`}>
+          <div className={`wrap ${styles.heroInner}`}>
+            <p className={styles.presents}>
+              <span>
+                {site.club}&rsquo;s {site.edition}
+              </span>
+              <span>
+                {site.date}, {site.location}
+              </span>
+            </p>
+            <h1 className={`display ${styles.heroTitle}`}>
+              Trading
+              <br />
+              Competition
+            </h1>
+            <Link href="/apply" className={`${styles.button} ${styles.heroButton}`}>
               Apply now
             </Link>
-            <Link href="/#about" className={styles.btnGhost}>
-              Learn more
-            </Link>
           </div>
-        </div>
-        <MathField count={54} seed={11} />
-      </section>
+        </section>
 
-      {/* ---------- About ---------- */}
-      <section id="about" className={styles.sheet}>
-        <div className={`wrap ${styles.about}`}>
-          <Reveal className={styles.aboutText}>
-            <p className="eyebrow">About</p>
-            <h2 className={`display ${styles.h2}`}>
-              Two days of <em>quick thinking</em>, good games, and better
-              markets.
-            </h2>
-            {site.about.body.map((p) => (
-              <p key={p} className={styles.body}>
-                {p}
+        <div className={styles.sheet} data-light>
+          <section id="about" className={`wrap ${styles.section}`}>
+            <Reveal className={styles.about}>
+              <h2 className={`display ${styles.statement}`}>
+                Two days of <em>quick thinking</em>, good games and better markets.
+              </h2>
+              <div className={styles.prose}>
+                {site.about.body.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal>
+              <dl className={styles.facts}>
+                {site.about.facts.map((f) => (
+                  <div key={f.label}>
+                    <dt className="display">{f.value}</dt>
+                    <dd>{f.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </section>
+
+          <section id="games" className={`wrap ${styles.section}`}>
+            <Reveal className={styles.head}>
+              <h2 className={`display ${styles.h2}`}>
+                <em>Proprietary</em> games
+              </h2>
+              <p>
+                TAM members design and build every game from scratch. You&rsquo;ll see them for the
+                first time when you sit down to play.
               </p>
-            ))}
-            <dl className={styles.stats}>
-              {site.about.stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="display">{s.value}</dt>
-                  <dd>{s.label}</dd>
+            </Reveal>
+            <Reveal className={styles.format}>
+              {site.format.map((f) => (
+                <div key={f.title}>
+                  <h3 className="display">{f.title}</h3>
+                  <p>{f.body}</p>
                 </div>
               ))}
-            </dl>
-          </Reveal>
+            </Reveal>
+          </section>
+        </div>
 
-          <Reveal delay={150} className={styles.specimenWrap}>
-            <figure className={styles.specimen}>
-              <span className={styles.tape} aria-hidden />
-              <p className={styles.problemLabel}>
-                <span>Problem No. 01</span>
-                <span>{site.problem.label}</span>
-              </p>
-              <p className={styles.problemText}>{site.problem.text}</p>
-              <details className={styles.answer}>
-                <summary>Show answer</summary>
+        {/* A gap between the light sections, so the mountains show through. */}
+        <section className={styles.window}>
+          <div className="wrap">
+            <Reveal className={`night ${styles.problem}`}>
+              <h2>Warm up while you&rsquo;re here</h2>
+              <p className="display">{site.problem.text}</p>
+              <details>
+                <summary>Show the answer</summary>
                 <span className="display">{site.problem.answer}</span>
               </details>
-              <figcaption>
-                <span>{site.short}</span>
-                <em>{site.season.toLowerCase()}</em>
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
+            </Reveal>
+          </div>
+        </section>
 
-      {/* ---------- Format ---------- */}
-      <section id="format" className={styles.section}>
-        <div className="wrap">
-          <Reveal className={styles.sectionHead}>
-            <p className="eyebrow">Format</p>
-            <h2 className={`display ${styles.h2}`}>
-              How the <em>weekend</em> works
-            </h2>
-          </Reveal>
-          <ol className={styles.cards}>
-            {site.format.map((f, i) => (
-              <Reveal key={f.n} as="li" delay={i * 90} className={styles.card}>
-                <span className={styles.cardNum}>{f.n}</span>
-                <h3 className="display">{f.title}</h3>
-                <p>{f.body}</p>
-              </Reveal>
+        <div className={styles.sheet} data-light>
+          <section id="timeline" className={`wrap ${styles.section}`}>
+            <Reveal className={styles.head}>
+              <h2 className={`display ${styles.h2}`}>
+                The <em>climb</em> to March
+              </h2>
+              <p>Applications close {site.applyDeadline}. Decisions go out a week later.</p>
+            </Reveal>
+            <Reveal className={styles.climb}>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+                <path
+                  d={`M0 94L${CLIMB.map((y, i) => `${i * 20 + 1} ${y}`).join("L")}L100 6`}
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+              <ol>
+                {site.timeline.map((t, i) => (
+                  <li key={t.title} style={{ ["--x" as string]: `${i * 20 + 1}%`, ["--y" as string]: `${CLIMB[i]}%` }}>
+                    <span className="display">{t.date}</span>
+                    {t.title}
+                    {"note" in t && <small>{t.note}</small>}
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </section>
+
+          <section id="sponsors" className={`night ${styles.sponsors}`}>
+            <h2 className="display">Firms that have sponsored the competition</h2>
+            {site.sponsors.map((row, r) => (
+              <ul key={r}>
+                {row.map((s, i) => (
+                  <Reveal key={s.name} as="li" delay={i * 80} className={styles.sticker}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                      <Image src={s.logo} alt={s.name} width={s.width} height={s.height} />
+                    </a>
+                  </Reveal>
+                ))}
+              </ul>
             ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ---------- Timeline ---------- */}
-      <section id="timeline" className={`${styles.section} ${styles.tinted}`}>
-        <div className={`wrap ${styles.split}`}>
-          <Reveal className={styles.sectionHead}>
-            <p className="eyebrow">Timeline</p>
-            <h2 className={`display ${styles.h2}`}>
-              Mark your <em>calendar</em>
-            </h2>
-            <p className={styles.body}>
-              Applications close {site.applyDeadline}. Decisions go out a week
-              later.
+            <p>
+              Want to join them? <a href={`mailto:${site.email}`}>Email us about sponsoring</a>.
             </p>
-          </Reveal>
-          <ol className={styles.timeline}>
-            {site.timeline.map((t, i) => (
-              <Reveal key={t.title} as="li" delay={i * 80}>
-                <span className={`display ${styles.tlDate}`}>{t.date}</span>
-                <span className={styles.tlTitle}>
-                  {t.title}
-                  {"note" in t && <small>{t.note}</small>}
-                </span>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
+          </section>
 
-      {/* ---------- FAQ ---------- */}
-      <section id="faq" className={styles.section}>
-        <div className={`wrap ${styles.split}`}>
-          <Reveal className={styles.sectionHead}>
-            <p className="eyebrow">FAQ</p>
-            <h2 className={`display ${styles.h2}`}>
-              Good <em>questions</em>
-            </h2>
-          </Reveal>
-          <Reveal delay={100}>
-            <Faq items={site.faq} />
-          </Reveal>
+          <section id="faq" className={`wrap ${styles.section} ${styles.faq}`}>
+            <Reveal>
+              <h2 className={`display ${styles.h2}`}>
+                FAQ
+              </h2>
+            </Reveal>
+            <Reveal>
+              <Faq items={site.faq} />
+            </Reveal>
+          </section>
         </div>
-      </section>
 
-      {/* ---------- CTA ---------- */}
-      <section className={styles.cta}>
-        <Reveal className={`wrap ${styles.ctaInner}`}>
-          <h2 className={`display ${styles.ctaTitle}`}>
-            Come <em>trade</em> with us.
-          </h2>
-          <p className={styles.body}>
-            Applications close {site.applyDeadline}.
-          </p>
-          <Link href="/apply" className={styles.btnPrimary}>
-            Start your application
-          </Link>
-        </Reveal>
-        <MathField count={30} seed={3} />
-      </section>
+        <section className={`night ${styles.closing}`}>
+          <Reveal className={`wrap ${styles.closingInner}`}>
+            <h2 className="display">Come trade with us.</h2>
+            <Link href="/apply" className={styles.button}>
+              Start your application
+            </Link>
+          </Reveal>
+        </section>
+      </main>
 
       <Footer />
     </>

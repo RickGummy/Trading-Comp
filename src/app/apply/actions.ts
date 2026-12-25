@@ -1,12 +1,18 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { auth, signIn, signOut } from "@/auth";
+import { auth, devSignInEnabled, signIn, signOut } from "@/auth";
 import { createApplication } from "@/lib/db";
 import { site } from "@/content/site";
 
 export async function signInWithGoogle() {
   await signIn("google", { redirectTo: "/apply" });
+}
+
+/** Local testing only; see devSignInEnabled in src/auth.ts. */
+export async function signInForDev(formData: FormData) {
+  if (!devSignInEnabled) return;
+  await signIn("dev", { email: String(formData.get("email") ?? ""), redirectTo: "/apply" });
 }
 
 export async function signOutAction() {
@@ -27,7 +33,7 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
   const googleId = session?.user?.id;
   const email = session?.user?.email;
   if (!googleId || !email) {
-    return { error: "Your session expired. Sign in with Google again." };
+    return { error: "Your session expired. Sign in again." };
   }
 
   const get = (k: string) => String(formData.get(k) ?? "").trim();
@@ -61,7 +67,7 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
   }
 
   const ok = createApplication({ googleId, email, ...values, resume: values.resume || null });
-  if (!ok) return { error: "This Google account has already applied. You can only apply once." };
+  if (!ok) return { error: "This account has already applied. You can only apply once." };
 
   revalidatePath("/apply");
   return { done: true };

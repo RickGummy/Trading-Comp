@@ -1,34 +1,26 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .mark {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1.3px solid var(--ink);
-  background: var(--butter);
-  font-family: var(--font-display);
-  font-size: 17px;
-  line-height: 1;
-  padding-bottom: 2px;
-  transition: rotate 0.8s var(--ease-out), background 0.4s;
+  width: 46px;
+  height: auto;
+  overflow: visible;
 }
 
-.logo:hover .mark {
-  rotate: 120deg;
-  background: var(--blush);
+.bar {
+  transition: translate 0.4s var(--ease-out);
+}
+
+/* The orange bar slides up along its own angle. */
+.logo:hover .bar {
+  translate: 23px -40px;
 }
 
 .word {
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 28px;
+  font-size: 24px;
   line-height: 1;
-  letter-spacing: -0.02em;
-  translate: 0 -1px;
 }

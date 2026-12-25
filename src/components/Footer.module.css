@@ -1,6 +1,6 @@
 .foot {
   padding: 40px 0 48px;
-  border-top: 1px solid var(--beige-line);
+  background: var(--night);
   font-size: 14px;
   color: var(--ink-soft);
 }
