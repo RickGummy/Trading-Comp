@@ -93,21 +93,27 @@ export function Landscape() {
         </defs>
 
         <rect width={W} height={H} fill="url(#sky)" />
-        <circle cx="1385" cy="520" r="330" fill="url(#glow)" />
-        <circle cx="1385" cy="520" r="84" fill="#ffe3c2" />
+        <g className={styles.sun}>
+          <circle cx="1385" cy="520" r="330" fill="url(#glow)" />
+          <circle cx="1385" cy="520" r="84" fill="#ffe3c2" />
+        </g>
 
         <path d={area(far)} fill="url(#far)" />
         <path d={area(middle)} fill="url(#middle)" />
+        {/* Hides everything but the price line until the intro's sunrise. */}
+        <rect className={styles.dark} width={W} height={H} fill="#1b0823" />
         <path className={styles.price} d={line(middle)} pathLength={1} fill="none" stroke="#ffd2a8" strokeWidth="2.5" strokeLinejoin="round" />
-        <path d={area(near)} fill="url(#near)" />
+        <path className={styles.near} d={area(near)} fill="url(#near)" />
 
-        {candles.map((c) => (
-          <g key={c.x} className={styles.candle} style={{ animationDelay: `${c.delay.toFixed(2)}s` }} fill={c.up ? "#ffb48a" : "#d9485a"}>
-            <rect x={(c.x - 1).toFixed(1)} y={(c.base - c.body - c.wick).toFixed(1)} width="2" height={(c.body + c.wick).toFixed(1)} />
-            <rect x={(c.x - 5.5).toFixed(1)} y={(c.base - c.body - 6).toFixed(1)} width="11" height={c.body.toFixed(1)} rx="1.5" />
+        {candles.map((c, i) => (
+          <g key={c.x} className={styles.grow} style={{ ["--i" as string]: i }}>
+            <g className={styles.candle} style={{ animationDelay: `${c.delay.toFixed(2)}s` }} fill={c.up ? "#ffb48a" : "#d9485a"}>
+              <rect x={(c.x - 1).toFixed(1)} y={(c.base - c.body - c.wick).toFixed(1)} width="2" height={(c.body + c.wick).toFixed(1)} />
+              <rect x={(c.x - 5.5).toFixed(1)} y={(c.base - c.body - 6).toFixed(1)} width="11" height={c.body.toFixed(1)} rx="1.5" />
+            </g>
           </g>
         ))}
-        <path d={area(front)} fill="#260e30" />
+        <path className={styles.front} d={area(front)} fill="#260e30" />
       </svg>
     </div>
   );

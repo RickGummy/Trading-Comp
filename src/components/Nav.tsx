@@ -17,7 +17,7 @@ export function Nav({ minimal = false }: { minimal?: boolean }) {
   }, []);
 
   return (
-    <header className={`${styles.bar} ${scrolled ? styles.scrolled : "night"}`}>
+    <header className={`${styles.bar} ${scrolled ? styles.scrolled : "night"}`} data-intro-fade>
       <div className={`wrap ${styles.inner}`}>
         <Logo />
         {!minimal && (

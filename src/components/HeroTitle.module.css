@@ -1,0 +1,50 @@
+.title {
+  position: relative; /* letters measure their position from here */
+  width: fit-content;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.letter {
+  --heat: 0%;
+  position: relative;
+  display: inline-block;
+  transform-origin: 50% 80%;
+  color: color-mix(in srgb, var(--peach) var(--heat), var(--ink));
+}
+
+/* Separate boxes lose the font's kerning, so tuck the "r" under the "T". */
+.letter[data-letter="T"] {
+  margin-right: -0.05em;
+}
+
+/* While flickering, show the ticker symbol without changing the letter's width. */
+.letter[data-tick] {
+  color: transparent;
+}
+
+.letter[data-tick]::after {
+  content: attr(data-tick);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--peach);
+}
+
+:global(html[data-intro="play"]) .letter {
+  animation: land 0.6s calc(2.1s + var(--i) * 60ms) var(--ease-out) both;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: 0 0.35em;
+  }
+}

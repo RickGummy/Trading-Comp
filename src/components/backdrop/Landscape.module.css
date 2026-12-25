@@ -12,9 +12,12 @@
   height: 100%;
 }
 
-/* The price line draws itself across the middle ridge on load. */
 .price {
   stroke-dasharray: 1;
+}
+
+/* Without the intro, the line draws itself slowly instead. */
+:global(html:not([data-intro])) .price {
   animation: draw 5s 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
@@ -43,5 +46,64 @@
   }
   65% {
     transform: scaleY(1.2);
+  }
+}
+
+/* ---------- Opening animation ----------
+   A price line crosses the dark, then the sun rises and it becomes a ridge. */
+.dark {
+  opacity: 0;
+}
+
+.grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+:global(html[data-intro="play"]) .price {
+  animation: draw 1.4s 0.2s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+:global(html[data-intro="play"]) .dark {
+  animation: lift 1.5s 1.4s ease-out both;
+}
+
+:global(html[data-intro="play"]) .sun {
+  animation: rise 2.4s 1.4s var(--ease-out) both;
+  --from: 240px;
+}
+
+:global(html[data-intro="play"]) .near {
+  animation: rise 1.3s 1.3s var(--ease-out) both;
+  --from: 300px;
+}
+
+:global(html[data-intro="play"]) .front {
+  animation: rise 1.2s 1.5s var(--ease-out) both;
+  --from: 160px;
+}
+
+:global(html[data-intro="play"]) .grow {
+  animation: grow 0.6s calc(2.2s + var(--i) * 16ms) cubic-bezier(0.34, 1.6, 0.5, 1) both;
+}
+
+@keyframes lift {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(var(--from));
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
   }
 }

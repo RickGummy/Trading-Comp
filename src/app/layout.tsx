@@ -21,12 +21,26 @@ export const metadata: Metadata = {
   description: site.tagline,
 };
 
+// Runs before the first paint so the finished page never flashes. Plays once per
+// browser session, on the homepage only. Add ?intro to the URL to replay it.
+const introScript = `try {
+  if (
+    location.pathname === "/" && !location.hash &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    (new URLSearchParams(location.search).has("intro") || !sessionStorage.getItem("tam-intro"))
+  ) {
+    document.documentElement.dataset.intro = "play";
+    sessionStorage.setItem("tam-intro", "1");
+  }
+} catch {}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${yeseva.variable} ${interTight.variable}`}>
+    <html lang="en" className={`${yeseva.variable} ${interTight.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <Landscape />
         <FallingNumbers />
         {children}

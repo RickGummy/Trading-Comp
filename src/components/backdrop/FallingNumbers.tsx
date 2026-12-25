@@ -250,5 +250,5 @@ export function FallingNumbers() {
     };
   }, []);
 
-  return <canvas ref={ref} className={styles.canvas} aria-hidden />;
+  return <canvas ref={ref} className={styles.canvas} aria-hidden data-intro-fade />;
 }

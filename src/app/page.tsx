@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Faq } from "@/components/Faq";
+import { HeroTitle } from "@/components/HeroTitle";
 import { Reveal } from "@/components/Reveal";
 import styles from "./page.module.css";
 
@@ -18,7 +19,7 @@ export default function Home() {
       <main>
         <section className={`night ${styles.hero}`}>
           <div className={`wrap ${styles.heroInner}`}>
-            <p className={styles.presents}>
+            <p className={styles.presents} data-intro-fade>
               <span>
                 {site.club}&rsquo;s {site.edition}
               </span>
@@ -26,12 +27,8 @@ export default function Home() {
                 {site.date}, {site.location}
               </span>
             </p>
-            <h1 className={`display ${styles.heroTitle}`}>
-              Trading
-              <br />
-              Competition
-            </h1>
-            <Link href="/apply" className={`${styles.button} ${styles.heroButton}`}>
+            <HeroTitle lines={["Trading", "Competition"]} className={`display ${styles.heroTitle}`} />
+            <Link href="/apply" className={`${styles.button} ${styles.heroButton}`} data-intro-fade>
               Apply now
             </Link>
           </div>

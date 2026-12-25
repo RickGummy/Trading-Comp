@@ -112,6 +112,17 @@ select {
   color: var(--ink);
 }
 
+/* ---------- Opening animation (see introScript in layout.tsx) ---------- */
+html[data-intro="play"] [data-intro-fade] {
+  animation: intro-fade 0.9s 3.4s both;
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
