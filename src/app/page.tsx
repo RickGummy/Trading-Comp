@@ -4,38 +4,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Faq } from "@/components/Faq";
 import { Reveal } from "@/components/Reveal";
-import { Meadow, type Plant } from "@/components/flora/Meadow";
-import { Cosmos } from "@/components/flora/Flowers";
+import { MathField } from "@/components/backdrop/MathField";
 import styles from "./page.module.css";
-
-const heroMeadow: Plant[] = [
-  { kind: "Grass", x: 1.5, h: 150 },
-  { kind: "Tulip", x: 5, h: 300, tilt: -4 },
-  { kind: "Daisy", x: 10, h: 400 },
-  { kind: "Grass", x: 13, h: 130, flip: true },
-  { kind: "Sprig", x: 16, h: 290, tilt: 5 },
-  { kind: "Cosmos", x: 21, h: 230, tilt: -3 },
-  { kind: "Daisy", x: 26, h: 170, flip: true, tilt: 6 },
-  { kind: "Grass", x: 30, h: 90 },
-  { kind: "Grass", x: 70, h: 100, flip: true },
-  { kind: "Sprig", x: 74, h: 200, tilt: -6 },
-  { kind: "Cosmos", x: 79, h: 330, flip: true, tilt: 3 },
-  { kind: "Grass", x: 83, h: 140 },
-  { kind: "Daisy", x: 87, h: 300, flip: true },
-  { kind: "Tulip", x: 93, h: 380, tilt: 4 },
-  { kind: "Grass", x: 98, h: 160, flip: true },
-];
-
-const ctaMeadow: Plant[] = [
-  { kind: "Daisy", x: 5, h: 260 },
-  { kind: "Grass", x: 9, h: 110 },
-  { kind: "Sprig", x: 13, h: 210, tilt: 4 },
-  { kind: "Cosmos", x: 18, h: 150, tilt: -5 },
-  { kind: "Daisy", x: 83, h: 170, flip: true, tilt: 5 },
-  { kind: "Tulip", x: 88, h: 270, flip: true },
-  { kind: "Grass", x: 92, h: 100, flip: true },
-  { kind: "Cosmos", x: 96, h: 220, tilt: -4 },
-];
 
 export default function Home() {
   return (
@@ -68,7 +38,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <Meadow plants={heroMeadow} fluid />
+        <MathField count={54} seed={11} />
       </section>
 
       {/* ---------- About ---------- */}
@@ -98,9 +68,17 @@ export default function Home() {
           <Reveal delay={150} className={styles.specimenWrap}>
             <figure className={styles.specimen}>
               <span className={styles.tape} aria-hidden />
-              <Cosmos className={styles.specimenArt} />
+              <p className={styles.problemLabel}>
+                <span>Problem No. 01</span>
+                <span>{site.problem.label}</span>
+              </p>
+              <p className={styles.problemText}>{site.problem.text}</p>
+              <details className={styles.answer}>
+                <summary>Show answer</summary>
+                <span className="display">{site.problem.answer}</span>
+              </details>
               <figcaption>
-                <span>No. 01</span>
+                <span>{site.short}</span>
                 <em>{site.season.toLowerCase()}</em>
               </figcaption>
             </figure>
@@ -184,7 +162,7 @@ export default function Home() {
             Start your application
           </Link>
         </Reveal>
-        <Meadow plants={ctaMeadow} />
+        <MathField count={30} seed={3} />
       </section>
 
       <Footer />

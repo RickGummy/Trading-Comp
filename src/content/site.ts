@@ -5,10 +5,10 @@ export const site = {
   short: "TAM",
   name: "TAM Trading Competition",
   season: "Spring 2027",
-  date: "April 10–11, 2027",
+  date: "March 20–21, 2027",
   location: "Ann Arbor, Michigan",
   tagline: "Markets, games, and a little bit of nerve.",
-  applyDeadline: "March 14, 2027",
+  applyDeadline: "February 27, 2027",
 
   nav: [
     { label: "About", href: "/#about" },
@@ -24,42 +24,44 @@ export const site = {
       "No finance background needed. If you like puzzles, probability, or just thinking quickly, you will do well here.",
     ],
     stats: [
-      { value: "200", label: "traders" },
+      { value: "120", label: "traders" },
       { value: "2", label: "days" },
-      { value: "5", label: "games" },
+      { value: "4", label: "games" },
     ],
   },
 
   format: [
     {
       n: "01",
-      title: "Market making",
-      body: "Quote two-sided markets on questions with uncertain answers. Tight spreads earn edge; bad ones get picked off.",
+      title: "Sponsor events",
+      body: "Talks, case problems, and mini-games run by the firms backing the competition. Meet the people who trade for a living.",
     },
     {
       n: "02",
-      title: "Estimation rounds",
-      body: "Fermi-style questions with confidence intervals. Calibration matters as much as being right.",
+      title: "TAM's trading games",
+      body: "Our own proprietary games — market making, estimation, and a live order book — played across both days for points.",
     },
     {
       n: "03",
-      title: "Order book games",
-      body: "A live simulated exchange. Read the flow, manage inventory, and keep your risk in check.",
-    },
-    {
-      n: "04",
-      title: "Final table",
-      body: "Top teams trade head-to-head in front of the room for the title and the prizes.",
+      title: "Awards",
+      body: "Final standings, prizes for the top teams, and a few awards for the best single trades of the weekend.",
     },
   ],
 
+  // Placeholder dates — confirm later.
   timeline: [
-    { date: "Jan 20", title: "Applications open" },
-    { date: "Mar 14", title: "Applications close", note: "11:59 PM ET" },
-    { date: "Mar 21", title: "Decisions released" },
-    { date: "Apr 10", title: "Day one — practice rounds & games" },
-    { date: "Apr 11", title: "Day two — finals & awards" },
+    { date: "Jan 15", title: "Applications open" },
+    { date: "Feb 27", title: "Applications close", note: "11:59 PM ET" },
+    { date: "Mar 6", title: "Decisions released" },
+    { date: "Mar 20", title: "Day one — sponsor events & trading games" },
+    { date: "Mar 21", title: "Day two — final games & awards" },
   ],
+
+  problem: {
+    label: "Warm-up",
+    text: "Roll a fair die and get paid its face value in dollars. You may reroll once, but must keep the second roll. What's a fair price?",
+    answer: "$4.25",
+  },
 
   faq: [
     {

@@ -1,6 +1,6 @@
 // Visual experiments live here. Flip `backdrop` to try a different motif.
-//   "flora" — hand-drawn line-art flowers (default)
-//   "blur"  — soft out-of-focus color blooms
+//   "math" — slow-drifting numbers & expressions (default)
+//   "blur" — soft out-of-focus color blobs
 export const theme = {
-  backdrop: "flora" as "flora" | "blur",
+  backdrop: "math" as "math" | "blur",
 };

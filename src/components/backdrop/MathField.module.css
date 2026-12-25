@@ -1,0 +1,75 @@
+.field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.quiet {
+  -webkit-mask-image: radial-gradient(48% 42% at 50% 46%, transparent 0%, transparent 35%, #000 85%);
+  mask-image: radial-gradient(48% 42% at 50% 46%, transparent 0%, transparent 35%, #000 85%);
+}
+
+.glyph {
+  position: absolute;
+  font-family: var(--font-display);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0;
+  animation-name: float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.accent {
+  color: var(--moss);
+}
+
+/* Drift upward, fading in and out so nothing pops. */
+@keyframes float {
+  0% {
+    transform: translate(0, 40px);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--o);
+  }
+  85% {
+    opacity: var(--o);
+  }
+  100% {
+    transform: translate(var(--dx), -120px);
+    opacity: 0;
+  }
+}
+
+/* --- "blur" experiment --- */
+.blur span {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    translate: 40px -30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph {
+    animation: none;
+    opacity: var(--o);
+  }
+}

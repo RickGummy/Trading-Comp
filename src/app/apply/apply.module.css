@@ -17,11 +17,6 @@
   justify-content: center;
 }
 
-.meadow {
-  height: 60%;
-  inset: auto 0 0 0;
-}
-
 /* ---------- Card ---------- */
 .card {
   width: min(560px, 100%);
@@ -155,6 +150,7 @@
   color: var(--paper);
   font-family: var(--font-display);
   font-size: 18px;
+  object-fit: cover;
 }
 
 .form fieldset {
@@ -341,4 +337,66 @@
   .row {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Auth / errors ---------- */
+.google:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  translate: none;
+  box-shadow: none;
+}
+
+.notice {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px dashed var(--blush);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--blush) 12%, transparent);
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.notice code {
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--beige);
+}
+
+.textBtn {
+  margin-top: 24px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--ink-faint);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.who .textBtn {
+  margin: 0 0 0 6px;
+  font-size: 12px;
+}
+
+.formError {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--blush) 30%, transparent);
+  border: 1px solid var(--blush);
+  font-size: 14px;
+}
+
+.err {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 400;
+  color: #a4513f;
+}
+
+.field [aria-invalid="true"] {
+  border-color: #c98676;
 }
