@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { auth, devSignInEnabled, googleConfigured } from "@/auth";
-import { hasApplied } from "@/lib/db";
+import { hasApplied } from "@/lib/db/applications";
 import { site } from "@/content/site";
 import { Nav } from "@/components/nav/Nav";
 import { ApplicationForm } from "./ApplicationForm";
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   title: `Apply · ${site.name}`,
 };
 
-export default function ApplyPage() {
+export default function ApplyPage({ searchParams }: PageProps<"/apply">) {
   return (
     <>
       <Nav minimal />
       <main className={styles.page}>
         <div className={`wrap ${styles.inner}`}>
           <Suspense fallback={<section className={styles.card} aria-busy />}>
-            <ApplyGate />
+            <ApplyGate searchParams={searchParams} />
           </Suspense>
         </div>
       </main>
@@ -29,13 +29,16 @@ export default function ApplyPage() {
 }
 
 /** Per-request: picks the card based on who's signed in and whether they applied. */
-async function ApplyGate() {
+async function ApplyGate({ searchParams }: Pick<PageProps<"/apply">, "searchParams">) {
   await connection();
   const session = googleConfigured || devSignInEnabled ? await auth() : null;
   const user = session?.user;
-  if (!user) return <SignInCard configured={googleConfigured} />;
+  if (!user) {
+    const { error } = await searchParams;
+    return <SignInCard configured={googleConfigured} notEdu={error === "edu"} />;
+  }
 
-  const applied = user.id && user.email ? hasApplied(user.id, user.email) : false;
+  const applied = user.id && user.email ? await hasApplied(user.id, user.email) : false;
   if (applied) return <DoneCard name={user.name ?? ""} />;
 
   return (
@@ -46,7 +49,7 @@ async function ApplyGate() {
   );
 }
 
-function SignInCard({ configured }: { configured: boolean }) {
+function SignInCard({ configured, notEdu }: { configured: boolean; notEdu: boolean }) {
   return (
     <section className={`${styles.card} ${styles.signin}`}>
       <p className="eyebrow">
@@ -56,6 +59,11 @@ function SignInCard({ configured }: { configured: boolean }) {
         Apply to <em>compete</em>
       </h1>
       <p className={styles.lede}>{site.apply.intro}</p>
+      {notEdu && (
+        <p className={styles.formError} role="alert">
+          That account isn&rsquo;t a .edu email. Sign in with your school account to apply.
+        </p>
+      )}
       <form action={signInWithGoogle}>
         <button type="submit" className={styles.google} disabled={!configured}>
           <GoogleG />
@@ -77,7 +85,7 @@ function SignInCard({ configured }: { configured: boolean }) {
         <form action={signInForDev} className={styles.dev}>
           <label className={styles.field}>
             <span>
-              Test sign-in <small>Local development only. Any email works.</small>
+              Test sign-in <small>Local development only. Any .edu email works.</small>
             </span>
             <input type="email" name="email" required defaultValue="test@umich.edu" />
           </label>

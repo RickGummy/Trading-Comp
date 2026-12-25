@@ -87,7 +87,7 @@ export const site = {
   faq: [
     {
       q: "Who can apply?",
-      a: "Any current undergraduate or graduate student. You don't need to be at Michigan, and you don't need prior trading experience.",
+      a: "Any current undergraduate or graduate student. You need a .edu email to sign in, but you don't need to be at Michigan or have any trading experience.",
     },
     {
       q: "Is there a cost?",
@@ -114,25 +114,7 @@ export const site = {
   apply: {
     title: "Apply to compete",
     intro:
-      "Sign in with Google to start your application. It takes about ten minutes, and you can only submit once.",
-    years: ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"],
-    experience: [
-      "None — I'm new to this",
-      "Some — I've played around",
-      "A lot — competitions or internships",
-    ],
-    questions: [
-      {
-        id: "why",
-        label: "Why do you want to compete?",
-        hint: "A few sentences is plenty.",
-      },
-      {
-        id: "puzzle",
-        label: "Tell us about a problem you enjoyed solving.",
-        hint: "Math, games, code — anything counts.",
-      },
-    ],
+      "Sign in with your .edu Google account to start your application. It takes about ten minutes, and you can only submit once.",
   },
 } as const;
 
